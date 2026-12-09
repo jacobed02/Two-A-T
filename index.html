@@ -4,13 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Two A T Cleaning Services | Landing Page</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="supabase-config.js" defer></script>
+    <script src="script.js" defer></script>
 </head>
 <body>
     <layout id="main-layout">
     <header id="main-header">
         <h1>Welcome to Two A T Cleaning Services</h1>
+        <!--<img src="images/CompanyImage.jpg.png" alt="Two A T Cleaning Services" id="header-image">-->
         <nav id="main-nav">
-            <button id="menu-toggle">Menu</button>
+            <button id="menu-toggle">☰</button>
         </nav>
     </header>
     <main id="main-content">
@@ -56,7 +60,55 @@
                 </div>
             </div>
         </section>
+        <article id="book-appointment">
+            <h2>Book an Appointment</h2>
+            <p>Choose a service, date, and available start time. Each appointment lasts four hours. Times are shown in Eastern Time.</p>
+            <form id="booking-form">
+                <label for="booking-service">Service</label>
+                <select id="booking-service" name="service" required>
+                    <option value="">Select a service</option>
+                    <option value="Residential Cleaning">Residential Cleaning</option>
+                    <option value="Commercial Cleaning">Commercial Cleaning</option>
+                </select>
+
+                <label for="booking-date">Date</label>
+                <input type="date" id="booking-date" name="date" required>
+
+                <label for="booking-time">Available start time</label>
+                <select id="booking-time" name="time" required disabled>
+                    <option value="">Choose a date first</option>
+                </select>
+
+                <label for="booking-name">Name</label>
+                <input type="text" id="booking-name" name="name" autocomplete="name" maxlength="120" required>
+
+                <label for="booking-email">Email</label>
+                <input type="email" id="booking-email" name="email" autocomplete="email" maxlength="254" required>
+
+                <label for="booking-phone">Phone</label>
+                <input type="tel" id="booking-phone" name="phone" autocomplete="tel" maxlength="30" required>
+
+                <label for="booking-address">Service address</label>
+                <textarea id="booking-address" name="address" autocomplete="street-address" maxlength="500" required></textarea>
+
+                <button type="submit" id="booking-submit" disabled>Book appointment</button>
+                <p id="booking-status" role="status" aria-live="polite"></p>
+            </form>
+        </article>
     </main>
+    <article id="contact-us">
+        <h2>Contact Us</h2>
+        <p>Get in touch with us for any inquiries or support.</p>
+        <form id="contact-form">
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" required>
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+            <label for="message">Message:</label>
+            <textarea id="message" name="message" required></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+    </article>
     <footer id="main-footer">
         <p>&copy; 2025 Two A T Cleaning Services. All rights reserved.</p>
     </footer>
