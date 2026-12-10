@@ -61,7 +61,7 @@ To demonstrate CRUD: submit a booking on the customer site, sign in at `/admin`,
 
 The project includes a [Render Blueprint](./render.yaml). Push the repository to GitHub, create a Blueprint in Render from that repository, and provide `DATABASE_URL`, `OWNER_USERNAME`, and `OWNER_PASSWORD` when prompted. Render generates `SESSION_SECRET`; the weather service-area values have Greensboro defaults. Run `db/schema.sql` against Neon before deploying, then use the Render service's HTTPS URL.
 
-**Live app URL:** Pending deployment. Add the generated Render URL here after the Blueprint deploys.
+**Live app URL:** (https://two-a-t.onrender.com)
 
 **GitHub repository:** [jacobed02/Two-A-T](https://github.com/jacobed02/Two-A-T)
 
@@ -85,10 +85,4 @@ Possible next steps include email confirmations and owner notifications, a riche
 
 I chose to build on the cleaning-services website so the full-stack requirements would solve a practical problem: letting customers request a cleaning and giving the owner a way to manage appointments. A key challenge was keeping the Neon credentials out of the browser while still making booking work; the Express API now handles database access, and PostgreSQL prevents overlapping appointments. I also learned how server-side sessions protect owner routes and how an external forecast can add context without sharing customer addresses. With more time, I would add email notifications and test the deployed application with real users. Personalize this draft with your own experience before presenting.
 
-## Five-minute presentation outline
 
-1. Introduce Two A T, the intended customers, and the cleaning services.
-2. Walk through the responsive customer page, appointment availability, and weather forecast.
-3. Sign in at `/admin`; show the protected booking list, then edit and delete a test appointment.
-4. Explain the Express route/controller/model structure, Neon tables, session login/logout, and Open-Meteo integration.
-5. Open the deployed URL after deployment and close with the reflection and next steps.

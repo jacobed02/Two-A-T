@@ -97,7 +97,7 @@ bookingDate.addEventListener("change", async () => {
             }
         });
     try {
-        const result = await apiRequest(`/api/availability?date=${encodeURIComponent(selectedDate)}`);
+        const result = await apiRequest(`/api/bookings/availability?date=${encodeURIComponent(selectedDate)}`);
         if (requestNumber !== availabilityRequest || bookingDate.value !== selectedDate) {
             return;
         }
