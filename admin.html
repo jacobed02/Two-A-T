@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#faf9f7">
+    <title>Owner Portal | Two A T Cleaning Services</title>
+    <link rel="stylesheet" href="admin.css">
+    <script src="admin.js" defer></script>
+</head>
+<body>
+    <header class="admin-header">
+        <a class="brand" href="/" aria-label="Two A T Cleaning Services home">
+            <span class="brand-mark" aria-hidden="true">T<span>&</span>T</span>
+            <span class="brand-name">Two A T <small>Owner portal</small></span>
+        </a>
+        <a class="back-link" href="/">Back to website <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main class="admin-main">
+        <section class="login-card" id="login-panel" aria-labelledby="login-title">
+            <p class="eyebrow">PRIVATE BUSINESS ACCESS</p>
+            <h1 id="login-title">Welcome back.</h1>
+            <p class="intro">Sign in to review and manage your cleaning appointments.</p>
+            <form id="login-form">
+                <label for="login-username">Username</label>
+                <input id="login-username" name="username" autocomplete="username" required>
+                <label for="login-password">Password</label>
+                <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+                <button class="button button-primary" type="submit" id="login-submit">Sign in <span aria-hidden="true">↗</span></button>
+                <p class="status" id="login-status" role="status" aria-live="polite"></p>
+            </form>
+        </section>
+
+        <section class="dashboard" id="dashboard" hidden aria-labelledby="dashboard-title">
+            <div class="dashboard-heading">
+                <div>
+                    <p class="eyebrow">YOUR BUSINESS AT A GLANCE</p>
+                    <h1 id="dashboard-title">Appointments</h1>
+                    <p class="intro">Review customer requests, update visit details, or remove a booking.</p>
+                </div>
+                <button class="button button-outline" id="logout-button" type="button">Sign out</button>
+            </div>
+            <div class="dashboard-stats" aria-live="polite">
+                <div><span id="booking-count">0</span><small>Total appointments</small></div>
+                <div><span id="upcoming-count">0</span><small>Upcoming visits</small></div>
+            </div>
+            <div class="table-card">
+                <div class="table-heading">
+                    <h2>Booking list</h2>
+                    <button class="button button-outline" id="refresh-button" type="button">Refresh list</button>
+                </div>
+                <p class="status" id="dashboard-status" role="status" aria-live="polite"></p>
+                <div class="table-scroll">
+                    <table>
+                        <caption class="visually-hidden">Customer appointments, newest first</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Date &amp; time</th>
+                                <th scope="col">Customer</th>
+                                <th scope="col">Service</th>
+                                <th scope="col">Contact</th>
+                                <th scope="col">Address</th>
+                                <th scope="col"><span class="visually-hidden">Actions</span></th>
+                            </tr>
+                        </thead>
+                        <tbody id="booking-rows"></tbody>
+                    </table>
+                    <p class="empty-state" id="empty-state" hidden>No appointments yet. New bookings will appear here.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <dialog id="edit-dialog" aria-labelledby="edit-title">
+        <form id="edit-form" method="dialog">
+            <div class="dialog-heading">
+                <div><p class="eyebrow">UPDATE BOOKING</p><h2 id="edit-title">Edit appointment</h2></div>
+                <button class="dialog-close" type="button" id="close-dialog" aria-label="Close">×</button>
+            </div>
+            <input type="hidden" name="id">
+            <div class="dialog-grid">
+                <div class="field"><label for="edit-name">Customer name</label><input id="edit-name" name="name" maxlength="120" required></div>
+                <div class="field"><label for="edit-service">Service</label><select id="edit-service" name="service" required><option>Residential Cleaning</option><option>Commercial Cleaning</option></select></div>
+                <div class="field"><label for="edit-email">Email</label><input id="edit-email" name="email" type="email" maxlength="254" required></div>
+                <div class="field"><label for="edit-phone">Phone</label><input id="edit-phone" name="phone" maxlength="30" required></div>
+                <div class="field"><label for="edit-date">Date</label><input id="edit-date" name="date" type="date" required></div>
+                <div class="field"><label for="edit-time">Start time</label><select id="edit-time" name="time" required></select></div>
+                <div class="field field-full"><label for="edit-address">Service address</label><textarea id="edit-address" name="address" maxlength="500" required></textarea></div>
+            </div>
+            <p class="status" id="edit-status" role="status" aria-live="polite"></p>
+            <div class="dialog-actions">
+                <button class="button button-outline" type="button" id="cancel-edit">Keep as is</button>
+                <button class="button button-primary" type="submit" id="save-edit">Save appointment</button>
+            </div>
+        </form>
+    </dialog>
+</body>
+</html>

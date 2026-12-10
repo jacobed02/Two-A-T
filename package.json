@@ -1,0 +1,21 @@
+{
+  "name": "two-a-t-cleaning-services",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Two A T Cleaning Services website and Neon-backed booking API",
+  "engines": {
+    "node": ">=20.18"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=supabase/.env --env-file-if-exists=.env server.js",
+    "check": "node --check server.js && node --check script.js && node --check admin.js && node --check db/pool.js && node --check models/bookings.js && node --check models/contactMessages.js && node --check models/sessions.js && node --check controllers/bookingsController.js && node --check controllers/contactController.js && node --check controllers/authController.js && node --check controllers/weatherController.js && node --check routes/bookings.js && node --check routes/auth.js && node --check routes/contacts.js && node --check routes/weather.js && node --check middleware/requireDatabase.js && node --check middleware/requireOwner.js && node --check utils/validation.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "connect-pg-simple": "^10.0.0",
+    "express": "^5.1.0",
+    "express-rate-limit": "^7.5.0",
+    "express-session": "^1.18.2",
+    "pg": "^8.16.3"
+  }
+}
